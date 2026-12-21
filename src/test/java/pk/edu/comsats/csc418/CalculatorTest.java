@@ -28,6 +28,20 @@ class CalculatorTest {
     void dividesTwoNumbers() {
         assertEquals(3, calc.divide(10, 3));
     }
+    @Test
+void scoreForFiveReturnsSixteen() {
+    assertEquals(16, calc.score(5));
+}
+
+@Test
+void scoreForTenReturnsTwentySix() {
+    assertEquals(26, calc.score(10));
+}
+
+@Test
+void scoreForTwentyReturnsFortySix() {
+    assertEquals(46, calc.score(20));
+}
 
     @Test
     void divideByZeroThrows() {

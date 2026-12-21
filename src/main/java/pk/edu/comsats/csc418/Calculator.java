@@ -1,3 +1,4 @@
+
 package pk.edu.comsats.csc418;
 
 public class Calculator {
@@ -19,5 +20,9 @@ public class Calculator {
             throw new IllegalArgumentException("Cannot divide by zero");
         }
         return a / b;
+    }
+
+    public int score(int x) {
+        return 2 * x + 6;
     }
 }

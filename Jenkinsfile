@@ -44,5 +44,19 @@ pipeline {
         }
     }
 }
+        stage('Deploy') {
+    steps {
+        sh '''
+            docker stop shopcalc-162 || true
+            docker rm shopcalc-162 || true
+
+            docker run -d \
+                --name shopcalc-162 \
+                -p 8162:8080 \
+                -e REG_NO=FA23BSE162 \
+                shopcalc-162:${BUILD_NUMBER}
+        '''
+    }
+}
     }
 }

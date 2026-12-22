@@ -47,4 +47,9 @@ void scoreForTwentyReturnsFortySix() {
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
     }
+    @Test
+void deliberateFailureForE1() {
+    Calculator calculator = new Calculator();
+    assertEquals(999, calculator.score(5));
+}
 }

@@ -58,5 +58,18 @@ pipeline {
         '''
     }
 }
+        stage('Smoke Test') {
+    steps {
+        sh '''
+            echo "Testing score endpoint..."
+
+            test "$(curl -fsS 'http://localhost:8162/score?x=5')" = "16"
+
+            test "$(curl -fsS 'http://localhost:8162/score?x=10')" = "26"
+
+            echo "Smoke tests passed!"
+        '''
+    }
+}
     }
 }

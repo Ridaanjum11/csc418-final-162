@@ -19,5 +19,15 @@ pipeline {
                 junit 'target/surefire-reports/*.xml'
             }
         }
+        stage('Package JAR') {
+           steps {
+               sh 'mvn -B -DskipTests package'
+    }
+}
+        stage('Archive Artifact') {
+    steps {
+        archiveArtifacts artifacts: 'target/shopcalc.jar', fingerprint: true
+    }
+}
     }
 }

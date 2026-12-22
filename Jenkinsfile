@@ -72,4 +72,17 @@ pipeline {
     }
 }
     }
+    post {
+    success {
+        echo 'ShopCalc pipeline completed successfully!'
+    }
+
+    failure {
+        echo 'ShopCalc pipeline failed!'
+    }
+
+    always {
+        sh 'docker image prune -f'
+    }
+}
 }

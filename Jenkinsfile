@@ -29,5 +29,10 @@ pipeline {
         archiveArtifacts artifacts: 'target/shopcalc.jar', fingerprint: true
     }
 }
+        stage('Docker Build') {
+    steps {
+        sh 'docker build -t shopcalc-162:${BUILD_NUMBER} .'
+    }
+}
     }
 }

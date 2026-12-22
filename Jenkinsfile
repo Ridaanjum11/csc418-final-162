@@ -34,5 +34,15 @@ pipeline {
         sh 'docker build -t shopcalc-162:${BUILD_NUMBER} .'
     }
 }
+        stage('Manual Approval') {
+    steps {
+        timeout(time: 5, unit: 'MINUTES') {
+            input(
+                message: 'Do you approve ShopCalc deployment?',
+                ok: 'Approve Deployment'
+            )
+        }
+    }
+}
     }
 }
